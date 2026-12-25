@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { Home, MapPin, Phone, Mail, User, FileText, Clock, ShieldCheck, ImageIcon } from "lucide-react";
+import { Home, MapPin, Phone, Mail, User, FileText, Clock, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { generateBreadcrumbSchema } from "@/utils/schema";
 import ContactForm from "@/components/forms/ContactForm";
 import { siteConfig } from "@/data/site";
@@ -8,7 +8,7 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "About Sangeetha Safety Nets | Marathahalli, Bengaluru",
   description:
-    "About Sangeetha Safety Nets (Sangeetha Enterprises), owned by Rajababu Garikina in Marathahalli, Bengaluru. 10+ years of experience, open 24/7, 10 years warranty.",
+    "About Sangeetha Safety Nets (Sangeetha Enterprises), owned by Rajababu Garikina in Marathahalli, Bengaluru. 10+ years experience, open 24/7, 10 years warranty.",
   alternates: {
     canonical: "https://sangeethasafetynets.in/about",
   },
@@ -57,15 +57,23 @@ export default function AboutPage() {
               Homeowners inspect physical material samples directly and receive a written quote before any drilling or cutting starts. We explain clearly what each netting or invisible grill material can and cannot do so you choose the right fit for your home.
             </p>
 
-            {/* Owner Photo Placeholder */}
-            <div className="rounded-2xl border-2 border-dashed border-[#E5E3DC] bg-[#FAF9F6] p-8 text-center space-y-2">
-              <ImageIcon className="w-8 h-8 text-[#5C6668] mx-auto" />
-              <p className="text-sm font-bold text-[#182022]">
-                [REAL PHOTO: Owner Rajababu Garikina / Sangeetha Safety Nets Team, month/year]
-              </p>
-              <p className="text-xs text-[#5C6668]">
-                Reserved for genuine photography provided by {siteConfig.ownerName}. Stock photos are not used.
-              </p>
+            {/* Clear Operational Commitments */}
+            <div className="rounded-2xl border border-[#E5E3DC] bg-[#FAF9F6] p-6 space-y-3">
+              <h3 className="text-base font-bold text-[#182022]">Key Commitments to Homeowners</h3>
+              <ul className="space-y-2.5 text-sm text-[#3D4648]">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-1" />
+                  <span>Direct proprietor supervision by {siteConfig.ownerName} ({siteConfig.legalEntity}).</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-1" />
+                  <span>On-site material samples (HDPE netting, nylon cords, SS316/SS304 wire, aluminium tracks) brought for hands-on inspection.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-1" />
+                  <span>Free measurement visit and written quote before work begins, backed by our {siteConfig.warrantyYears}.</span>
+                </li>
+              </ul>
             </div>
           </div>
 

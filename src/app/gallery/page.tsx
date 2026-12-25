@@ -6,9 +6,9 @@ import { generateBreadcrumbSchema } from "@/utils/schema";
 import ContactForm from "@/components/forms/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Installation Gallery | Sangeetha Safety Nets",
+  title: "Installation Gallery & Diagrams | Sangeetha Safety Nets",
   description:
-    "Photo gallery space for verified safety net, invisible grill, and ceiling cloth hanger installations by Sangeetha Safety Nets in Bengaluru.",
+    "Installation diagrams and material layout overviews for safety nets, invisible grills, and ceiling cloth hangers by Sangeetha Safety Nets, Bengaluru.",
   alternates: {
     canonical: "https://sangeethasafetynets.in/gallery",
   },
@@ -27,7 +27,7 @@ export default function GalleryPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbSchema(breadcrumbLinks)) }}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <nav className="flex items-center gap-2 text-xs font-semibold text-[#5C6668]" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-[#0F3D3E] inline-flex items-center gap-1">
             <Home className="w-3.5 h-3.5" />
@@ -39,10 +39,10 @@ export default function GalleryPage() {
 
         <header className="space-y-3 max-w-3xl">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#182022]">
-            Installation Photo Gallery
+            Installation Layouts &amp; Visual Guide
           </h1>
           <p className="text-base text-[#3D4648] leading-relaxed">
-            This page is reserved strictly for genuine photographs of installations completed by Sangeetha Enterprises. Stock photos and unverified third-party pictures are excluded.
+            Review structural layout diagrams for each installation category below. During your free site measurement visit, our technician brings real physical twine, cable, and rod samples so you can inspect material finish in person.
           </p>
         </header>
 

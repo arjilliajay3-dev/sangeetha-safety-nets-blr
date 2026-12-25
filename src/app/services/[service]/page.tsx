@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Home, Phone, MessageSquare, CheckCircle2, AlertCircle, Wrench, ImageIcon, ArrowRight } from "lucide-react";
+import { Home, Phone, MessageSquare, CheckCircle2, AlertCircle, Wrench, ArrowRight } from "lucide-react";
 import { servicesData, servicesList } from "@/utils/servicesData";
 import { generateBreadcrumbSchema, generateServiceSchema, generateFAQSchema } from "@/utils/schema";
 import ContactForm from "@/components/forms/ContactForm";
+import ServiceSchematic from "@/components/ui/ServiceSchematic";
 import { siteConfig } from "@/data/site";
 
 interface PageProps {
@@ -132,12 +133,12 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </div>
         </header>
 
-        {/* Real Photo Placeholder */}
-        <section className="rounded-2xl border-2 border-dashed border-[#E5E3DC] bg-white p-8 text-center space-y-2">
-          <ImageIcon className="w-8 h-8 text-[#5C6668] mx-auto" />
-          <p className="text-sm font-bold text-[#182022]">{serviceDetail.photoPlaceholder}</p>
-          <p className="text-xs text-[#5C6668]">
-            Only genuine installation photographs supplied by {siteConfig.ownerName} will appear here.
+        {/* Installation Layout Diagram & Material Sample Note */}
+        <section className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-3">
+          <h2 className="text-lg font-bold text-[#182022]">Installation Layout &amp; On-Site Samples</h2>
+          <ServiceSchematic serviceSlug={serviceDetail.slug} title={serviceDetail.name} />
+          <p className="text-xs text-[#3D4648]">
+            {serviceDetail.sampleNote}
           </p>
         </section>
 

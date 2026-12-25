@@ -17,7 +17,7 @@ export interface ServiceDetail {
   howInstallationWorks: string[];
   whatItDoesNotDo: string[];
   maintenanceNotes: string[];
-  photoPlaceholder: string;
+  sampleNote: string;
   faqs: FAQItem[];
 }
 
@@ -61,7 +61,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Visually inspect corner ropes and hooks every few months to make sure knots remain snug.",
       "Keep sharp tools, lit incense sticks, candles, and hot grills well away from synthetic mesh strands.",
     ],
-    photoPlaceholder: "[REAL PHOTO: Balcony safety net installation in Bengaluru, month/year]",
+    sampleNote: "Our technician brings physical UV-stabilized HDPE twine samples (1.0mm to 2.5mm gauges) and SS304 stainless steel anchor hooks during your free Marathahalli / Bengaluru site visit.",
     faqs: [
       {
         question: "How do I get a written quote for balcony safety nets?",
@@ -124,7 +124,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Avoid placing chairs, planters, or step-stools right next to the railing.",
       "Call us on +91 99720 55520 if any anchor hook loosens so it can be re-secured promptly.",
     ],
-    photoPlaceholder: "[REAL PHOTO: Child safety net installation on apartment balcony in Bengaluru, month/year]",
+    sampleNote: "We bring heavy-gauge UV-stabilized HDPE cord samples and anchor hook hardware so you can verify mesh density before approving the written quote.",
     faqs: [
       {
         question: "What makes child safety nets different from basic pigeon nets?",
@@ -182,7 +182,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Keep pet beds and scratching posts positioned away from the outer netting wall.",
       "Wipe or rinse dust buildup with plain water; avoid harsh bleach that weakens fibers.",
     ],
-    photoPlaceholder: "[REAL PHOTO: Pet safety net balcony setup in Bengaluru, month/year]",
+    sampleNote: "Compare polymer pet-grade HDPE mesh samples alongside stainless steel invisible grill wire during your doorstep visit.",
     faqs: [
       {
         question: "Can a cat climb up a balcony pet net?",
@@ -240,7 +240,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       "If AC servicing is needed later, request removable corner tying or service access planning rather than cutting the net arbitrarily.",
       "Rinse dried leaves or dust off the mesh with water as needed.",
     ],
-    photoPlaceholder: "[REAL PHOTO: Pigeon net installation on utility balcony in Bengaluru, month/year]",
+    sampleNote: "Inspect lightweight UV-stabilized anti-bird netting apertures and discreet perimeter clips during your free site visit.",
     faqs: [
       {
         question: "Do pigeon safety nets trap or hurt birds?",
@@ -298,7 +298,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Check track cover caps periodically and contact us if any individual cable noticeably loses tension.",
       "Do not hang heavy flower pots, laundry racks, or swings directly from the steel cables.",
     ],
-    photoPlaceholder: "[REAL PHOTO: Invisible grill installation on balcony or window in Bengaluru, month/year]",
+    sampleNote: "Compare nylon-coated SS316 marine-grade and SS304 7x7 stainless steel cables, aluminium tracks, and 2-inch vs 3-inch spacing samples on site.",
     faqs: [
       {
         question: "Do you install invisible grills for windows and staircases as well as balconies?",
@@ -356,7 +356,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Wipe stainless rods occasionally with a dry cloth during monsoon months to remove urban grime.",
       "Lower and raise rods steadily using both hands on the pulley cord rather than jerking sideways.",
     ],
-    photoPlaceholder: "[REAL PHOTO: Ceiling cloth drying hanger installed in Bengaluru balcony, month/year]",
+    sampleNote: "Inspect SS304 stainless steel drying pipes, pulley brackets, and braided cord samples during your free ceiling check.",
     faqs: [
       {
         question: "Can ceiling cloth hangers be installed if my balcony has a false ceiling?",
