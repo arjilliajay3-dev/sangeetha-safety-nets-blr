@@ -8,8 +8,8 @@
       "type": "image/svg+xml"
     }
   ],
-  "theme_color": "#6D1A36",
-  "background_color": "#FFFFFF",
+  "theme_color": "#0F3D3E",
+  "background_color": "#FAF9F6",
   "display": "standalone",
   "start_url": "/"
 }

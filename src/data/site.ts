@@ -1,19 +1,30 @@
 export const siteConfig = {
-  name: "Sangeetha Safety Nets and Invisible Grills",
+  name: "Sangeetha Safety Nets",
   shortName: "Sangeetha Safety Nets",
   legalEntity: "Sangeetha Enterprises",
+  ownerName: "Rajababu Garikina",
   phone: "9972055520",
   phoneDisplay: "+91 99720 55520",
   phoneTel: "tel:+919972055520",
   whatsappNumber: "919972055520",
   whatsappUrl: "https://wa.me/919972055520",
   email: "info.sangeethasafetynets@gmail.com",
-  address: "Bengaluru, Karnataka",
+  addressLine1: "Karthik Nagar, Doddanekundi",
+  addressLine2: "Marathahalli",
   city: "Bengaluru",
   state: "Karnataka",
+  postalCode: "560037",
   country: "India",
+  fullAddress: "Karthik Nagar, Doddanekundi, Marathahalli, Bengaluru, Karnataka 560037, India",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sangeethasafetynets.in",
-  gbpLink: null, // [CONFIRM WITH CLIENT]
-  operatingHours: null, // [CONFIRM WITH CLIENT] - Hidden until verified
+  yearsInBusiness: "10+ Years",
+  workingHours: "Open 24/7",
+  warrantyYears: "10 Years Warranty",
+  gstOrUdyam: null as string | null,
+  realAreasServed: [
+    "Karthik Nagar",
+    "Doddanekundi",
+    "Marathahalli",
+    "Bengaluru Residential Apartments & Houses (Call +91 99720 55520 to confirm technician availability for your neighborhood)",
+  ],
 };
-

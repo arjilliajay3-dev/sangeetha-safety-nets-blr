@@ -10,7 +10,7 @@ export default function CookieConsent() {
   useEffect(() => {
     const consent = localStorage.getItem("sangeetha_cookie_consent");
     if (!consent) {
-      const timer = setTimeout(() => setShowBanner(true), 1500);
+      const timer = setTimeout(() => setShowBanner(true), 1200);
       return () => clearTimeout(timer);
     }
   }, []);
@@ -28,39 +28,39 @@ export default function CookieConsent() {
   if (!showBanner) return null;
 
   return (
-    <div
-      role="region"
-      aria-label="Cookie consent"
-      className="fixed bottom-20 left-4 right-4 md:bottom-6 md:left-6 md:right-auto md:max-w-md z-45 bg-[#6D1A36] text-white p-5 rounded-2xl shadow-2xl border border-[#55142A] backdrop-blur-md animate-in fade-in slide-in-from-bottom-5 duration-300"
+    <aside
+      aria-label="Cookie notice"
+      className="fixed bottom-20 left-4 right-4 md:bottom-6 md:left-6 md:right-auto md:max-w-md z-30 bg-[#0F3D3E] text-white p-5 rounded-2xl shadow-xl border border-white/15"
     >
       <div className="flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-[#8A2F4D] shrink-0 mt-0.5" />
-        <div className="text-xs text-slate-300 leading-relaxed">
-          <p className="font-bold text-white mb-1">Privacy &amp; Cookie Policy</p>
+        <ShieldCheck className="w-5 h-5 text-white shrink-0 mt-0.5" />
+        <div className="text-xs text-slate-200 leading-relaxed">
+          <p className="font-bold text-white mb-1">Cookie &amp; Privacy Notice</p>
           <p>
-            We use cookies to improve your browsing experience, analyze local traffic in Bangalore, and enhance security.
-            Read our{" "}
-            <Link href="/privacy-policy" className="text-amber-200 hover:text-white underline font-bold">
+            We use standard cookies and analytics to understand website traffic. Read our{" "}
+            <Link href="/privacy-policy" className="text-white underline font-semibold hover:text-slate-200">
               Privacy Policy
             </Link>
             .
           </p>
         </div>
       </div>
-      <div className="flex items-center justify-end gap-2.5 mt-4 pt-3 border-t border-[#55142A]">
+      <div className="flex items-center justify-end gap-2.5 mt-4 pt-3 border-t border-white/15">
         <button
+          type="button"
           onClick={declineCookies}
-          className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer min-h-[40px]"
         >
           Decline
         </button>
         <button
+          type="button"
           onClick={acceptCookies}
-          className="px-4 py-1.5 rounded-lg text-xs font-black bg-[#8A2F4D] hover:bg-[#B9BEC7] text-slate-950 transition-colors shadow-sm cursor-pointer"
+          className="px-4 py-2 rounded-lg text-xs font-bold bg-white text-[#0F3D3E] hover:bg-[#FAF9F6] transition-colors cursor-pointer min-h-[40px]"
         >
-          Accept Cookies
+          Accept
         </button>
       </div>
-    </div>
+    </aside>
   );
 }

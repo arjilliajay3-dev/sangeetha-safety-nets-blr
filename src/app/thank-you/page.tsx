@@ -1,69 +1,51 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, Phone, MessageSquare } from "lucide-react";
+import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Request Received | Sangeetha Safety Nets - Safety Nets & Invisible Grills Bangalore, Karnataka",
-  description:
-    "Your request for a free site measurement and quote has been successfully received by Sangeetha Safety Nets. We will contact you shortly.",
-  robots: {
-    index: false,
-    follow: true,
-  },
-  alternates: {
-    canonical: "/thank-you",
-  },
+  title: "Enquiry Received | Sangeetha Safety Nets",
+  description: "Your enquiry has been received by Sangeetha Safety Nets, Marathahalli, Bengaluru.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: "/thank-you" },
 };
 
 export default function ThankYouPage() {
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6 text-center select-none">
-      <div className="max-w-md bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-md flex flex-col items-center gap-6">
-        <div className="p-4 bg-emerald-50 text-success-green rounded-full shadow-xs border border-emerald-100/50">
-          <CheckCircle2 className="w-12 h-12" />
+    <div className="min-h-[70vh] bg-[#FAF9F6] flex items-center justify-center p-6 text-center">
+      <div className="max-w-md w-full bg-white rounded-2xl p-8 border border-[#E5E3DC] shadow-sm space-y-5">
+        <div className="w-14 h-14 bg-[#EBF3F3] text-[#0F3D3E] rounded-full flex items-center justify-center mx-auto">
+          <CheckCircle2 className="w-8 h-8" />
         </div>
-
-        <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight leading-none">
-            Request Received!
-          </h1>
-          <h2 className="text-sm font-bold text-slate-500 uppercase tracking-wider">
-            Booking Confirmed
-          </h2>
-        </div>
-
-        <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-          Thank you for contacting Sangeetha Safety Nets. Our local Bangalore, Karnataka team will review your service requirements and contact you within 24 hours to schedule your free site inspection.
+        <h1 className="text-2xl font-extrabold text-[#182022]">Enquiry Received</h1>
+        <p className="text-sm text-[#3D4648] leading-relaxed">
+          Thank you for contacting {siteConfig.name} ({siteConfig.legalEntity}). We will reach out to coordinate your site measurement.
         </p>
 
-        {/* Back channels */}
-        <div className="flex flex-col gap-3 w-full border-t border-slate-100 pt-6">
-          <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">
-            Need Instant Booking?
-          </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <a
-              href="tel:+919972055520"
-              className="flex items-center justify-center gap-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#8A2F4D]" />
-              <span>Call: 99720 55520</span>
-            </a>
-            <a
-              href="https://wa.me/919972055520?text=Hi%20Sangeetha%20Safety%20Nets%2C%20I%20would%20like%20to%20request%20a%20free%20quote%20for%20safety%20nets%2Finvisible%20grills."
-              className="flex items-center justify-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
-            >
-              <MessageSquare className="w-3.5 h-3.5 fill-current" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
+        <div className="grid grid-cols-2 gap-3 pt-2">
+          <a
+            href={siteConfig.phoneTel}
+            className="flex items-center justify-center gap-2 border border-[#E5E3DC] bg-[#FAF9F6] text-[#182022] py-3 rounded-xl text-xs font-bold"
+          >
+            <Phone className="w-4 h-4 text-[#0F3D3E]" />
+            <span>Call Now</span>
+          </a>
+          <a
+            href={siteConfig.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 bg-[#15803D] text-white py-3 rounded-xl text-xs font-bold"
+          >
+            <MessageSquare className="w-4 h-4" />
+            <span>WhatsApp</span>
+          </a>
         </div>
 
         <Link
           href="/"
-          className="w-full flex items-center justify-center gap-2 bg-[#6D1A36] hover:bg-[#8A2F4D] text-white font-bold py-3.5 rounded-xl transition-all shadow-xs text-xs"
+          className="w-full inline-flex items-center justify-center gap-2 bg-[#0F3D3E] hover:bg-[#092A2B] text-white font-bold py-3 rounded-xl text-sm transition-colors"
         >
-          <span>Return to Homepage</span>
+          <span>Return to Home</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>

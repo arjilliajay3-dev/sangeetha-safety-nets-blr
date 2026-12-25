@@ -1,100 +1,45 @@
 import { MetadataRoute } from "next";
 import { servicesData } from "@/utils/servicesData";
-import { bangaloreAreasList } from "@/utils/areasData";
-import { projectsData } from "@/utils/projectsData";
 import { blogData } from "@/utils/blogData";
-import { SITE_URL } from "@/utils/siteConfig";
+import { siteConfig } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = SITE_URL;
+  const baseUrl = siteConfig.siteUrl;
+  const now = new Date();
 
-  // 1. Static Pages
   const staticRoutes = [
-    "",
-    "/about",
-    "/contact",
-    "/services",
-    "/pricing",
-    "/testimonials",
-    "/case-studies",
-    "/areas",
-    "/projects",
-    "/gallery",
-    "/blog",
-    "/search",
-    "/privacy-policy",
-    "/terms-and-conditions",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+    { path: "", priority: 1.0 },
+    { path: "/about", priority: 0.8 },
+    { path: "/services", priority: 0.9 },
+    { path: "/how-we-work", priority: 0.85 },
+    { path: "/warranty", priority: 0.7 },
+    { path: "/refund-policy", priority: 0.6 },
+    { path: "/gallery", priority: 0.7 },
+    { path: "/service-areas", priority: 0.8 },
+    { path: "/contact", priority: 0.9 },
+    { path: "/blog", priority: 0.8 },
+    { path: "/privacy-policy", priority: 0.5 },
+    { path: "/terms-and-conditions", priority: 0.5 },
+  ].map((item) => ({
+    url: `${baseUrl}${item.path}`,
+    lastModified: now,
     changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : route === "/services" || route === "/contact" || route === "/areas" ? 0.9 : 0.8,
+    priority: item.priority,
   }));
 
-  // 2. Service Category Hubs
-  const categoryRoutes = [
-    "/services/safety-nets",
-    "/services/invisible-grills",
-    "/services/cloth-hangers",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.85,
-  }));
-
-  // 3. Dynamic Service Pages (All 19 Services)
   const serviceRoutes = Object.keys(servicesData).map((slug) => ({
     url: `${baseUrl}/services/${slug}`,
-    lastModified: new Date(),
+    lastModified: now,
     changeFrequency: "weekly" as const,
-    priority: 0.85,
+    priority: 0.9,
   }));
 
-  // 4. Dynamic Bangalore Area Hubs (All 110+ Localities)
-  const areaRoutes = bangaloreAreasList.map((slug) => ({
-    url: `${baseUrl}/areas/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.85,
-  }));
-
-  // 5. Dynamic High-Conversion Service + Location Landing Pages (18 services x 110 areas = 1,980 pages)
-  const serviceAreaRoutes: MetadataRoute.Sitemap = [];
-  Object.keys(servicesData).forEach((serviceSlug) => {
-    bangaloreAreasList.forEach((areaSlug) => {
-      serviceAreaRoutes.push({
-        url: `${baseUrl}/services/${serviceSlug}/${areaSlug}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly" as const,
-        priority: 0.9, // High priority for Local SEO & Google Search Indexing
-      });
-    });
-  });
-
-  // 6. Project Case Studies
-  const projectRoutes = Object.keys(projectsData).map((slug) => ({
-    url: `${baseUrl}/projects/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  // 7. Long-Form Blog Guides
   const blogRoutes = Object.keys(blogData).map((slug) => ({
     url: `${baseUrl}/blog/${slug}`,
-    lastModified: new Date(),
+    lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: 0.7,
+    priority: 0.75,
   }));
 
-  return [
-    ...staticRoutes,
-    ...categoryRoutes,
-    ...serviceRoutes,
-    ...areaRoutes,
-    ...serviceAreaRoutes,
-    ...projectRoutes,
-    ...blogRoutes,
-  ];
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
 }

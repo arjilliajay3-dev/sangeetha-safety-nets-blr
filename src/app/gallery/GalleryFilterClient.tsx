@@ -1,224 +1,87 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { Maximize2, MapPin } from "lucide-react";
-import MasonryGrid from "@/components/ui/masonry-grid";
-import LightboxGallery from "@/components/ui/lightbox-gallery";
+import { ImageIcon } from "lucide-react";
 
-interface GalleryPhoto {
-  image: string;
-  category: "safety-nets" | "invisible-grills" | "cloth-hangers" | "projects" | "team" | "materials" | "apartment";
+interface PhotoSlot {
+  id: string;
+  category: "safety-nets" | "invisible-grills" | "cloth-hangers";
   categoryLabel: string;
-  location: string;
-  serviceName: string;
+  placeholderLabel: string;
   description: string;
 }
 
-const galleryData: GalleryPhoto[] = [
+const photoPlaceholders: PhotoSlot[] = [
   {
-    image: "/images/hero/sangeetha-balcony-safety-netting-bangalore.webp",
-    category: "apartment",
-    categoryLabel: "Apartment Installations",
-    location: "Whitefield, Bangalore, Karnataka",
-    serviceName: "Balcony Safety Nets",
-    description: "High-rise balcony safety netting installed securely across concrete pillars.",
+    id: "slot-1",
+    category: "safety-nets",
+    categoryLabel: "Balcony Safety Nets",
+    placeholderLabel: "[REAL PHOTO: area, month — Balcony Safety Net]",
+    description: "Replace with an owner-supplied photo showing completed balcony perimeter netting.",
   },
   {
-    image: "/images/main-images/sangeetha-balcony-invisible-grills-bangalore.webp",
+    id: "slot-2",
+    category: "safety-nets",
+    categoryLabel: "Child & Pet Safety Nets",
+    placeholderLabel: "[REAL PHOTO: area, month — Child / Pet Safety Net]",
+    description: "Replace with an owner-supplied photo showing bottom railing and ceiling tie-offs.",
+  },
+  {
+    id: "slot-3",
+    category: "safety-nets",
+    categoryLabel: "Pigeon Nets",
+    placeholderLabel: "[REAL PHOTO: area, month — Pigeon Net]",
+    description: "Replace with an owner-supplied photo of a utility balcony or AC niche pigeon net.",
+  },
+  {
+    id: "slot-4",
     category: "invisible-grills",
     categoryLabel: "Invisible Grills",
-    location: "Koramangala, Bangalore, Karnataka",
-    serviceName: "Balcony Invisible Grills",
-    description: "Elegant SS316 steel wire invisible grills offering panoramic coastal views.",
+    placeholderLabel: "[REAL PHOTO: area, month — Balcony Invisible Grill]",
+    description: "Replace with an owner-supplied photo showing aluminium tracks and tensioned cables.",
   },
   {
-    image: "/images/materials/sangeetha-cloth-hanger-pulley-system.webp",
-    category: "cloth-hangers",
-    categoryLabel: "Cloth Hangers",
-    location: "Indiranagar, Bangalore, Karnataka",
-    serviceName: "Ceiling Cloth Hangers",
-    description: "Dual-pipe ceiling pulley hanger system drying clothes space-efficiently.",
-  },
-  {
-    image: "/images/materials/sangeetha-balcony-mesh-material.webp",
-    category: "team",
-    categoryLabel: "Team",
-    location: "HSR Layout, Bangalore, Karnataka",
-    serviceName: "Sangeetha Safety Nets Technicians",
-    description: "Insured field technicians securing brackets at high floor structures.",
-  },
-  {
-    image: "/images/hero/sangeetha-balcony-safety-netting-bangalore.webp",
-    category: "materials",
-    categoryLabel: "Materials",
-    location: "Bangalore, Karnataka Central",
-    serviceName: "HDPE Nylon Nets",
-    description: "Close-up of UV-stabilized double-locked HDPE safety netting mesh.",
-  },
-  {
-    image: "/images/materials/sangeetha-box-cricket-netting-bangalore.webp",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    location: "Electronic City, Bangalore, Karnataka",
-    serviceName: "Sports Safety Nets",
-    description: "Cricket practice pitches netting boundary cage installation.",
-  },
-  {
-    image: "/images/services/sangeetha-children-safety-nets-bangalore.webp",
-    category: "apartment",
-    categoryLabel: "Apartment Installations",
-    location: "Marathahalli, Bangalore, Karnataka",
-    serviceName: "Children Safety Nets",
-    description: "Reinforced kid-safe boundary mesh tied securely around open railings.",
-  },
-  {
-    image: "/images/hero/sangeetha-window-safety-grills-bangalore.webp",
+    id: "slot-5",
     category: "invisible-grills",
-    categoryLabel: "Invisible Grills",
-    location: "Jayanagar, Bangalore, Karnataka",
-    serviceName: "Window Invisible Grills",
-    description: "SS316 safety wire grids replacing dark iron rods.",
+    categoryLabel: "Window & Staircase Grills",
+    placeholderLabel: "[REAL PHOTO: area, month — Window or Staircase Invisible Grill]",
+    description: "Replace with an owner-supplied photo of a window or duplex staircase installation.",
   },
   {
-    image: "/images/main-images/sangeetha-stainless-steel-cloth-hangers.webp",
+    id: "slot-6",
     category: "cloth-hangers",
-    categoryLabel: "Cloth Hangers",
-    location: "Whitefield, Bangalore, Karnataka",
-    serviceName: "Balcony Wall Hangers",
-    description: "Folding accordion-style wall hangers collapsing flat against the frames.",
-  },
-  {
-    image: "/images/hero/sangeetha-construction-debris-safety-nets.webp",
-    category: "projects",
-    categoryLabel: "Projects",
-    location: "Koramangala, Bangalore, Karnataka",
-    serviceName: "Construction Safety Nets",
-    description: "Heavy-duty fall protection nets wrapped around concrete pillars.",
-  },
-  {
-    image: "/images/main-images/sangeetha-duct-shaft-safety-mesh.webp",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    location: "Indiranagar, Bangalore, Karnataka",
-    serviceName: "Duct Area Safety Nets",
-    description: "Open building duct ventilation shaft sealed cleanly to block birds.",
-  },
-  {
-    image: "/images/hero/sangeetha-pigeon-safety-nets-bangalore.webp",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    location: "Electronic City, Bangalore, Karnataka",
-    serviceName: "Anti-Bird Nets",
-    description: "Anti-bird netting secured around building exteriors to protect against pigeons.",
-  },
-  {
-    image: "/images/main-images/sangeetha-monkey-proof-netting.webp",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    location: "Kanakapura Road, Bangalore, Karnataka",
-    serviceName: "Monkey Safety Nets",
-    description: "Heavy-duty reinforced monkey defense netting installed around open terrace and balconies.",
-  },
-  {
-    image: "/images/services/sangeetha-window-mosquito-mesh-bangalore.webp",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    location: "HSR Layout, Bangalore, Karnataka",
-    serviceName: "Mosquito Nets for Windows",
-    description: "Magnetic fine mesh mosquito screens custom-fitted for sliding windows and UPVC frames.",
-  },
-  {
-    image: "/images/services/sangeetha-duct-pigeon-nets-bangalore.webp",
-    category: "apartment",
-    categoryLabel: "Apartment Installations",
-    location: "Sarjapur Road, Bangalore, Karnataka",
-    serviceName: "High-Rise Building Facade & Duct Netting",
-    description: "Complete 5-story apartment facade and plumbing shaft netting installation.",
-  },
-  {
-    image: "/images/services/sangeetha-balcony-net-installation-bangalore.webp",
-    category: "apartment",
-    categoryLabel: "Apartment Installations",
-    location: "Bellandur, Bangalore, Karnataka",
-    serviceName: "Balcony Fall Protection Netting",
-    description: "Heavy-duty UV-stabilized copolymer netting anchored on multi-story apartment balcony.",
-  },
-  {
-    image: "/images/services/sangeetha-cricket-practice-net-bangalore.webp",
-    category: "projects",
-    categoryLabel: "Projects",
-    location: "Marathahalli, Bangalore, Karnataka",
-    serviceName: "Cricket Practice Box Nets",
-    description: "Turf pitch practice netting cage with boundary containment cords.",
-  },
-  {
-    image: "/images/services/sangeetha-anti-bird-spikes-bangalore.webp",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    location: "Whitefield, Bangalore, Karnataka",
-    serviceName: "Anti-Bird Stainless Spikes",
-    description: "SS304 blunt-tip bird deterrent spikes installed along AC outdoor ledges.",
-  },
-  {
-    image: "/images/services/sangeetha-ceiling-cloth-drying-hangers.webp",
-    category: "cloth-hangers",
-    categoryLabel: "Cloth Hangers",
-    location: "Koramangala, Bangalore, Karnataka",
-    serviceName: "Dual-Pulley Ceiling Cloth Hangers",
-    description: "6-rod independent stainless ceiling drying hoist system freeing 100% balcony space.",
-  },
-  {
-    image: "/images/services/sangeetha-pet-safety-nets-bangalore.webp",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    location: "Electronic City, Bangalore, Karnataka",
-    serviceName: "Claw-Proof Pet Safety Nets",
-    description: "Reinforced scratch-resistant pet netting protecting cats and dogs on high-rise balconies.",
-  },
-  {
-    image: "/images/services/sangeetha-window-invisible-grills-bangalore.webp",
-    category: "invisible-grills",
-    categoryLabel: "Invisible Grills",
-    location: "Hebbal, Bangalore, Karnataka",
-    serviceName: "Window Invisible Grills",
-    description: "Vertical SS316 marine stainless cable invisible grills with maximum light transmission.",
+    categoryLabel: "Ceiling Cloth Hangers",
+    placeholderLabel: "[REAL PHOTO: area, month — Ceiling Cloth Drying Hanger]",
+    description: "Replace with an owner-supplied photo showing installed stainless rods and wall pulley cleat.",
   },
 ];
 
 const filters = [
-  { value: "all", label: "All Photos" },
+  { value: "all", label: "All Categories" },
   { value: "safety-nets", label: "Safety Nets" },
   { value: "invisible-grills", label: "Invisible Grills" },
-  { value: "cloth-hangers", label: "Cloth Hangers" },
-  { value: "projects", label: "Projects" },
-  { value: "team", label: "Team" },
-  { value: "materials", label: "Materials" },
-  { value: "apartment", label: "Apartments" },
+  { value: "cloth-hangers", label: "Ceiling Cloth Hangers" },
 ];
 
 export default function GalleryFilterClient() {
   const [activeFilter, setActiveFilter] = useState("all");
-  const [photoIndex, setPhotoIndex] = useState<number | null>(null);
 
-  const filteredPhotos = galleryData.filter(
-    (photo) => activeFilter === "all" || photo.category === activeFilter
+  const visibleSlots = photoPlaceholders.filter(
+    (slot) => activeFilter === "all" || slot.category === activeFilter
   );
 
-  const imagesList = filteredPhotos.map((p) => p.image);
-
   return (
-    <div className="flex flex-col gap-10">
-      {/* Category Filter Toolbar */}
-      <div className="flex flex-wrap gap-2.5 bg-white p-5 rounded-3xl border border-slate-200 shadow-xs justify-center sm:justify-start">
+    <div className="space-y-6">
+      <div className="flex flex-wrap gap-2">
         {filters.map((filter) => (
           <button
             key={filter.value}
+            type="button"
             onClick={() => setActiveFilter(filter.value)}
-            className={`text-xs sm:text-sm font-bold px-4.5 py-2.5 rounded-full cursor-pointer transition-all ${
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-colors min-h-[44px] ${
               activeFilter === filter.value
-                ? "bg-[#6D1A36] text-white shadow-xs"
-                : "bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200"
+                ? "bg-[#0F3D3E] text-white"
+                : "bg-white border border-[#E5E3DC] text-[#3D4648] hover:border-[#0F3D3E]"
             }`}
           >
             {filter.label}
@@ -226,58 +89,23 @@ export default function GalleryFilterClient() {
         ))}
       </div>
 
-      {/* Masonry Grid */}
-      <MasonryGrid>
-        {filteredPhotos.map((photo, index) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {visibleSlots.map((slot) => (
           <div
-            key={index}
-            onClick={() => setPhotoIndex(index)}
-            className="group relative bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md border border-slate-200 transition-all duration-300 cursor-pointer w-full"
+            key={slot.id}
+            className="bg-white rounded-2xl border-2 border-dashed border-[#E5E3DC] p-6 flex flex-col justify-between space-y-4"
           >
-            {/* Image */}
-            <div className="relative w-full h-64 md:h-80 bg-slate-200">
-              <Image
-                src={photo.image}
-                alt={`Sangeetha Safety Nets - ${photo.serviceName} - ${photo.description}`}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-103"
-              
-              loading="lazy"
-              quality={75}
-            />
-              {/* Zoom hover glass overlay */}
-              <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <div className="bg-white/90 p-3 rounded-full text-slate-800 backdrop-blur-xs scale-90 group-hover:scale-100 transition-all duration-300">
-                  <Maximize2 className="w-4.5 h-4.5" />
-                </div>
-              </div>
+            <div className="bg-[#FAF9F6] rounded-xl py-12 px-4 text-center space-y-2 border border-[#E5E3DC]">
+              <ImageIcon className="w-8 h-8 text-[#5C6668] mx-auto" />
+              <p className="text-xs font-bold text-[#182022]">{slot.placeholderLabel}</p>
             </div>
-
-            {/* Meta Footer */}
-            <div className="p-5 border-t border-slate-100">
-              <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-slate-500 font-bold uppercase mb-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#8A2F4D]" />
-                <span>{photo.location}</span>
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-slate-800 mb-1 group-hover:text-[#8A2F4D] transition-colors">
-                {photo.serviceName}
-              </h3>
-              <p className="text-slate-500 text-[11px] leading-relaxed line-clamp-2">
-                {photo.description}
-              </p>
+            <div>
+              <span className="text-xs font-bold text-[#0F3D3E]">{slot.categoryLabel}</span>
+              <p className="text-xs text-[#3D4648] mt-1 leading-relaxed">{slot.description}</p>
             </div>
           </div>
         ))}
-      </MasonryGrid>
-
-      {/* Lightbox Trigger Modal */}
-      {photoIndex !== null && (
-        <LightboxGallery
-          images={imagesList}
-          serviceName={filteredPhotos[photoIndex].serviceName}
-        />
-      )}
+      </div>
     </div>
   );
 }

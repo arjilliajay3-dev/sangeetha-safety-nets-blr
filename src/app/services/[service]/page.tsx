@@ -1,234 +1,263 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Home } from "lucide-react";
-import { servicesData } from "@/utils/servicesData";
-import { ServiceHero, ServiceStickyBar, ServiceTrustBar } from "@/components/sections/service-page/ServiceHero";
-import { ServiceAbout, ServiceImages, ServiceBenefits, ServiceSpecs } from "@/components/sections/service-page/ServiceContent";
-import { ServiceTimeline, ServiceWhyChoose, ServiceRelated, ServiceFAQs } from "@/components/sections/service-page/ServiceProcess";
-import BeforeAfterSlider from "@/components/ui/before-after-slider";
-import LightboxGallery from "@/components/ui/lightbox-gallery";
-import ContactForm from "@/components/sections/ContactForm";
-import ServicePromoTicker from "@/components/sections/ServicePromoTicker";
-
+import type { Metadata } from "next";
+import { Home, Phone, MessageSquare, CheckCircle2, AlertCircle, Wrench, ImageIcon, ArrowRight } from "lucide-react";
+import { servicesData, servicesList } from "@/utils/servicesData";
 import { generateBreadcrumbSchema, generateServiceSchema, generateFAQSchema } from "@/utils/schema";
+import ContactForm from "@/components/forms/ContactForm";
+import { siteConfig } from "@/data/site";
 
 interface PageProps {
   params: Promise<{ service: string }>;
 }
 
-// Generate Dynamic SEO Metadata
-export async function generateMetadata({ params }: PageProps) {
-  const resolvedParams = await params;
-  const serviceDetail = servicesData[resolvedParams.service];
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { service } = await params;
+  const serviceDetail = servicesData[service];
 
   if (!serviceDetail) {
-    return {
-      title: "Service Not Found | Sangeetha Safety Nets",
-    };
+    return { title: "Service Not Found | Sangeetha Safety Nets" };
   }
 
-  const baseTitle = `${serviceDetail.name} in Bengaluru | Sangeetha Safety Nets`;
-  const title = baseTitle.length <= 60 ? baseTitle : `${serviceDetail.name} in Bengaluru | Sangeetha`;
-  const description = `Certified ${serviceDetail.name} in Bengaluru. UV-mesh, SS316 hardware, 10-yr warranty & free doorstep measurement. Call +91 99720 55520.`;
-
   return {
-    title,
-    description,
+    title: serviceDetail.metaTitle,
+    description: serviceDetail.metaDescription,
     alternates: {
-      canonical: `https://sangeethasafetynets.in/services/${resolvedParams.service}`,
+      canonical: `https://sangeethasafetynets.in/services/${service}`,
     },
     openGraph: {
-      title,
-      description,
-      url: `https://sangeethasafetynets.in/services/${resolvedParams.service}`,
-      images: [
-        {
-          url: serviceDetail.image,
-          width: 1200,
-          height: 630,
-          alt: `Sangeetha Safety Nets - ${serviceDetail.name}`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [serviceDetail.image],
+      title: serviceDetail.metaTitle,
+      description: serviceDetail.metaDescription,
+      url: `https://sangeethasafetynets.in/services/${service}`,
+      type: "website",
     },
   };
 }
 
-// Generate static params for Next.js static page generation (SSG)
 export async function generateStaticParams() {
-  return Object.keys(servicesData).map((slug) => ({
-    service: slug,
-  }));
+  return Object.keys(servicesData).map((slug) => ({ service: slug }));
 }
 
 export default async function ServiceDetailPage({ params }: PageProps) {
-  const resolvedParams = await params;
-  const serviceDetail = servicesData[resolvedParams.service];
+  const { service } = await params;
+  const serviceDetail = servicesData[service];
 
   if (!serviceDetail) {
     notFound();
   }
 
-  // Related Services (5 related services from same category, excluding current service)
-  const relatedServices = Object.values(servicesData)
-    .filter((s) => s.category === serviceDetail.category && s.slug !== serviceDetail.slug)
-    .slice(0, 5);
+  const otherServices = servicesList.filter((s) => s.slug !== serviceDetail.slug);
 
   const breadcrumbLinks = [
     { name: "Home", item: "/" },
     { name: "Services", item: "/services" },
-    { name: serviceDetail.categoryName, item: `/services/${serviceDetail.category}` },
     { name: serviceDetail.name, item: `/services/${serviceDetail.slug}` },
   ];
 
-  // Dynamic Service Schema details
-  const serviceSchema = generateServiceSchema(
-    serviceDetail.name,
-    serviceDetail.categoryName,
-    serviceDetail.description
-  );
+  const whatsappHref = `${siteConfig.whatsappUrl}?text=${encodeURIComponent(
+    `Hello Sangeetha Safety Nets, I would like a free site measurement for ${serviceDetail.name} in Bengaluru.`
+  )}`;
 
   return (
-    <div className="bg-slate-50 min-h-screen">
-      {/* Inject Dynamic Service, Breadcrumb, and FAQ Schemas */}
+    <div className="bg-[#FAF9F6] min-h-screen py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbSchema(breadcrumbLinks)) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            generateServiceSchema(serviceDetail.name, serviceDetail.summary, serviceDetail.slug)
+          ),
+        }}
       />
-      {serviceDetail.faqs && serviceDetail.faqs.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(serviceDetail.faqs)) }}
-        />
-      )}
-
-      {/* Sticky Bottom/Top Contact Bar */}
-      <ServiceStickyBar name={serviceDetail.name} />
-
-      {/* Hero Section */}
-      <ServiceHero
-        name={serviceDetail.name}
-        categoryName={serviceDetail.categoryName}
-        title={serviceDetail.title}
-        subtitle={serviceDetail.description}
-        aiOverview={serviceDetail.aiOverview}
-        image={serviceDetail.image}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(serviceDetail.faqs)) }}
       />
 
-      {/* Trust Badges Bar */}
-      <ServiceTrustBar />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        {/* High-Converting 20% Discount & 10 Years Warranty Scrolling Ticker */}
-        <ServicePromoTicker serviceName={serviceDetail.name} />
-
-        {/* Localized Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-[#8A2F4D] flex items-center gap-1">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <nav className="flex items-center gap-2 text-xs font-semibold text-[#5C6668]" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-[#0F3D3E] inline-flex items-center gap-1">
             <Home className="w-3.5 h-3.5" />
             <span>Home</span>
           </Link>
           <span>/</span>
-          <Link href="/services" className="hover:text-[#8A2F4D]">
+          <Link href="/services" className="hover:text-[#0F3D3E]">
             Services
           </Link>
           <span>/</span>
-          <Link href={`/services/${serviceDetail.category}`} className="hover:text-[#8A2F4D] capitalize">
-            {serviceDetail.categoryName}
-          </Link>
-          <span>/</span>
-          <span className="text-slate-600 font-bold truncate max-w-[200px]">
-            {serviceDetail.name}
-          </span>
+          <span className="text-[#182022] font-bold">{serviceDetail.name}</span>
         </nav>
+
+        {/* Service Hero */}
+        <header className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-10 space-y-5">
+          <span className="inline-block text-xs font-bold text-[#A9442B] bg-[#FBF4F1] px-3 py-1 rounded-md">
+            {serviceDetail.shortTag}
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#182022] tracking-tight">
+            {serviceDetail.headline}
+          </h1>
+          <p className="text-base text-[#3D4648] leading-relaxed max-w-3xl">
+            {serviceDetail.summary}
+          </p>
+          <p className="text-xs text-[#5C6668]">
+            Free site visit and opening measurement by {siteConfig.legalEntity} (Marathahalli, Bengaluru) &bull; {siteConfig.workingHours} &bull; {siteConfig.warrantyYears}.
+          </p>
+
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a
+              href={siteConfig.phoneTel}
+              className="inline-flex items-center justify-center gap-2 bg-[#0F3D3E] hover:bg-[#092A2B] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors min-h-[48px]"
+            >
+              <Phone className="w-4 h-4" />
+              <span>Call {siteConfig.phoneDisplay}</span>
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors min-h-[48px]"
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>WhatsApp for Free Visit</span>
+            </a>
+            <Link
+              href="/how-we-work"
+              className="inline-flex items-center justify-center gap-2 border border-[#E5E3DC] bg-[#FAF9F6] hover:bg-slate-100 text-[#182022] font-bold text-sm px-5 py-3.5 rounded-xl transition-colors min-h-[48px]"
+            >
+              <span>How Our Process Works</span>
+            </Link>
+          </div>
+        </header>
+
+        {/* Real Photo Placeholder */}
+        <section className="rounded-2xl border-2 border-dashed border-[#E5E3DC] bg-white p-8 text-center space-y-2">
+          <ImageIcon className="w-8 h-8 text-[#5C6668] mx-auto" />
+          <p className="text-sm font-bold text-[#182022]">{serviceDetail.photoPlaceholder}</p>
+          <p className="text-xs text-[#5C6668]">
+            Only genuine installation photographs supplied by {siteConfig.ownerName} will appear here.
+          </p>
+        </section>
+
+        {/* 1. What It Is & 2. Materials Used */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-3">
+            <h2 className="text-xl font-bold text-[#182022]">What It Is</h2>
+            <p className="text-sm text-[#3D4648] leading-relaxed">{serviceDetail.whatItIs}</p>
+          </section>
+
+          <section className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-3">
+            <h2 className="text-xl font-bold text-[#182022]">Materials Used</h2>
+            <ul className="space-y-2.5 text-sm text-[#3D4648]">
+              {serviceDetail.materialsUsed.map((mat, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-1" />
+                  <span>{mat}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/blog/popular-safety-net-and-invisible-grill-materials-grades"
+              className="inline-block text-xs font-bold text-[#0F3D3E] hover:underline pt-1"
+            >
+              Read our guide on material types &amp; steel grades →
+            </Link>
+          </section>
+        </div>
+
+        {/* 3. Who It Suits & 4. How Installation Works */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-3">
+            <h2 className="text-xl font-bold text-[#182022]">Who It Suits</h2>
+            <ul className="space-y-2.5 text-sm text-[#3D4648]">
+              {serviceDetail.whoItSuits.map((item, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-1" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-3">
+            <h2 className="text-xl font-bold text-[#182022] flex items-center gap-2">
+              <Wrench className="w-5 h-5 text-[#0F3D3E]" />
+              <span>How Installation Works</span>
+            </h2>
+            <ol className="space-y-2.5 text-sm text-[#3D4648] list-decimal pl-5">
+              {serviceDetail.howInstallationWorks.map((step, i) => (
+                <li key={i} className="leading-relaxed">
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+
+        {/* 5. What It Does NOT Do & 6. Maintenance Notes */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section className="bg-[#FBF4F1] rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-3">
+            <h2 className="text-xl font-bold text-[#182022] flex items-center gap-2">
+              <AlertCircle className="w-5 h-5 text-[#A9442B]" />
+              <span>What It Does NOT Do (Important Limits)</span>
+            </h2>
+            <ul className="space-y-2.5 text-sm text-[#3D4648] list-disc pl-5">
+              {serviceDetail.whatItDoesNotDo.map((lim, i) => (
+                <li key={i} className="leading-relaxed">
+                  {lim}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-3">
+            <h2 className="text-xl font-bold text-[#182022]">Maintenance Notes</h2>
+            <ul className="space-y-2.5 text-sm text-[#3D4648] list-disc pl-5">
+              {serviceDetail.maintenanceNotes.map((note, i) => (
+                <li key={i} className="leading-relaxed">
+                  {note}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        {/* Service FAQs */}
+        <section className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-5">
+          <h2 className="text-2xl font-bold text-[#182022]">
+            Common Questions About {serviceDetail.name}
+          </h2>
+          <div className="space-y-4">
+            {serviceDetail.faqs.map((faq, idx) => (
+              <div key={idx} className="border-b border-[#E5E3DC] last:border-b-0 pb-4 last:pb-0">
+                <h3 className="text-base font-bold text-[#182022] mb-1.5">{faq.question}</h3>
+                <p className="text-sm text-[#3D4648] leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Other Services */}
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold text-[#182022]">Other Services We Install</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {otherServices.map((srv) => (
+              <Link
+                key={srv.slug}
+                href={`/services/${srv.slug}`}
+                className="bg-white rounded-xl border border-[#E5E3DC] p-4 hover:border-[#0F3D3E] transition-colors flex items-center justify-between"
+              >
+                <span className="text-sm font-bold text-[#182022]">{srv.name}</span>
+                <ArrowRight className="w-4 h-4 text-[#0F3D3E]" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <ContactForm defaultService={serviceDetail.slug} />
       </div>
-
-      {/* About Section */}
-      <ServiceAbout
-        name={serviceDetail.name}
-        longDescription={serviceDetail.longDescription}
-        benefits={serviceDetail.benefits}
-      />
-
-      {/* Collage Gallery Section */}
-      <ServiceImages
-        name={serviceDetail.name}
-        image={serviceDetail.image}
-        supportingImages={serviceDetail.supportingImages}
-      />
-
-      {/* Benefits Card Grid */}
-      <ServiceBenefits benefits={serviceDetail.benefits} />
-
-      {/* 6-Step Installation Process Timeline */}
-      <ServiceTimeline />
-
-      {/* Technical Specifications Table */}
-      <ServiceSpecs specsTable={serviceDetail.specsTable} />
-
-      {/* Why Choose Sangeetha Safety Nets Section */}
-      <ServiceWhyChoose />
-
-      {/* Interactive Before & After Comparison Slider */}
-      <section className="bg-white py-20 scroll-mt-12" id="comparison-slider">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col gap-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#8A2F4D] bg-[#F6E9EE] px-3.5 py-1.5 rounded-full inline-block self-center">
-              Visual Comparison
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800">
-              Interactive Before & After Demonstration
-            </h2>
-            <p className="text-slate-500 text-xs sm:text-sm">
-              Drag the central divider bar to see the direct aesthetic difference between unprotected spaces and a secure Sangeetha Safety Nets setup.
-            </p>
-          </div>
-          <BeforeAfterSlider
-            beforeImage={serviceDetail.beforeImage}
-            afterImage={serviceDetail.afterImage}
-          />
-        </div>
-      </section>
-
-      {/* Interactive Lightbox 6-Image Grid */}
-      <section className="bg-slate-50 py-20 scroll-mt-12" id="lightbox-gallery">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col gap-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#8A2F4D] bg-emerald-50 px-3.5 py-1.5 rounded-full inline-block self-center">
-              Installation Portfolio
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800">
-              Photo Gallery & Close-Ups
-            </h2>
-            <p className="text-slate-500 text-xs sm:text-sm">
-              Click on any thumbnail below to expand the image in high-resolution, navigate through options, or toggle escape.
-            </p>
-          </div>
-          <LightboxGallery images={serviceDetail.gallery} serviceName={serviceDetail.name} />
-        </div>
-      </section>
-
-      {/* 12-Item Voice Search Friendly FAQs Accordion */}
-      <ServiceFAQs faqs={serviceDetail.faqs} serviceName={serviceDetail.name} />
-
-      {/* Related Services, Areas, and Blog list */}
-      <ServiceRelated
-        related={relatedServices}
-        categoryName={serviceDetail.categoryName}
-        currentServiceSlug={serviceDetail.slug}
-      />
-
-      {/* Inquiry Contact Form */}
-      <ContactForm />
     </div>
   );
 }
