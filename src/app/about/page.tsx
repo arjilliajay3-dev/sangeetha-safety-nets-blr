@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Home, MapPin, Phone, Mail, User, FileText, Clock, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { generateBreadcrumbSchema } from "@/utils/schema";
 import ContactForm from "@/components/forms/ContactForm";
@@ -27,7 +28,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBreadcrumbSchema(breadcrumbLinks)) }}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <nav className="flex items-center gap-2 text-xs font-semibold text-[#5C6668]" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-[#0F3D3E] inline-flex items-center gap-1">
             <Home className="w-3.5 h-3.5" />
@@ -48,8 +49,8 @@ export default function AboutPage() {
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-5">
-            <h2 className="text-xl font-bold text-[#182022]">Our Approach</h2>
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-6">
+            <h2 className="text-xl font-bold text-[#182022]">Our Approach &amp; Workshop</h2>
             <p className="text-sm text-[#3D4648] leading-relaxed">
               Apartment balconies and utility ledges in Bengaluru vary widely in height, parapet shape, and wall construction. Rather than guessing dimensions remotely or making promises before seeing a flat, we begin every job with a free in-person inspection and opening measurement.
             </p>
@@ -57,21 +58,53 @@ export default function AboutPage() {
               Homeowners inspect physical material samples directly and receive a written quote before any drilling or cutting starts. We explain clearly what each netting or invisible grill material can and cannot do so you choose the right fit for your home.
             </p>
 
-            {/* Clear Operational Commitments */}
-            <div className="rounded-2xl border border-[#E5E3DC] bg-[#FAF9F6] p-6 space-y-3">
-              <h3 className="text-base font-bold text-[#182022]">Key Commitments to Homeowners</h3>
-              <ul className="space-y-2.5 text-sm text-[#3D4648]">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-1" />
-                  <span>Direct proprietor supervision by {siteConfig.ownerName} ({siteConfig.legalEntity}).</span>
+            {/* Real Workshop Photos */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <figure className="rounded-xl border border-[#E5E3DC] overflow-hidden bg-[#FAF9F6]">
+                <div className="relative aspect-[4/3] w-full">
+                  <Image
+                    src="/images/sangeetha/sangeetha-aluminium-tracks-workshop-marathahalli.webp"
+                    alt="Workshop team assembling aluminium tracks and grommets for invisible grills"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 320px"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="p-3 text-xs font-medium text-[#3D4648]">
+                  Aluminium channel &amp; grommet assembly at our workshop
+                </figcaption>
+              </figure>
+
+              <figure className="rounded-xl border border-[#E5E3DC] overflow-hidden bg-[#FAF9F6]">
+                <div className="relative aspect-[4/3] w-full">
+                  <Image
+                    src="/images/sangeetha/sangeetha-invisible-grill-cable-spools-warehouse.webp"
+                    alt="Spools of stainless steel invisible grill cable stocked at Sangeetha Safety Nets"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 320px"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="p-3 text-xs font-medium text-[#3D4648]">
+                  Nylon-coated stainless steel wire spools in stock
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="rounded-2xl border border-[#E5E3DC] bg-[#FAF9F6] p-5 space-y-2.5">
+              <h3 className="text-sm font-bold text-[#182022]">Key Commitments to Homeowners</h3>
+              <ul className="space-y-2 text-xs text-[#3D4648]">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-0.5" />
+                  <span>Direct proprietor oversight by {siteConfig.ownerName} ({siteConfig.legalEntity}).</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-1" />
-                  <span>On-site material samples (HDPE netting, nylon cords, SS316/SS304 wire, aluminium tracks) brought for hands-on inspection.</span>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-0.5" />
+                  <span>Physical material samples brought on site for hands-on review before approval.</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-1" />
-                  <span>Free measurement visit and written quote before work begins, backed by our {siteConfig.warrantyYears}.</span>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-0.5" />
+                  <span>Free measurement visit and written quote backed by {siteConfig.warrantyYears}.</span>
                 </li>
               </ul>
             </div>

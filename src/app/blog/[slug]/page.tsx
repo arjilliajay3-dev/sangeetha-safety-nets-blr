@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Home, Clock, ArrowLeft, ArrowRight } from "lucide-react";
 import { blogData } from "@/utils/blogData";
@@ -23,6 +24,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: post.summary,
     alternates: {
       canonical: `https://sangeethasafetynets.in/blog/${slug}`,
+    },
+    openGraph: {
+      title: post.title,
+      description: post.summary,
+      images: [{ url: post.image, width: 1200, height: 630, alt: post.imageAlt }],
+      type: "article",
     },
   };
 }
@@ -74,51 +81,64 @@ export default async function BlogDetailPage({ params }: PageProps) {
           <span className="text-[#182022] font-bold truncate max-w-[200px]">{post.categoryLabel}</span>
         </nav>
 
-        <article className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-10 space-y-8">
-          <header className="space-y-3 border-b border-[#E5E3DC] pb-6">
-            <div className="flex items-center gap-4 text-xs font-semibold text-[#5C6668]">
-              <span className="text-[#0F3D3E] font-bold">{post.categoryLabel}</span>
-              <span className="inline-flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" />
-                <span>{post.readingTime}</span>
-              </span>
-              <span>Published: {post.publishedAt}</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#182022] leading-snug">
-              {post.title}
-            </h1>
-            <p className="text-base text-[#3D4648] leading-relaxed">{post.introduction}</p>
-          </header>
-
-          <div className="space-y-7">
-            {post.sections.map((section, idx) => (
-              <section key={idx} className="space-y-2.5">
-                <h2 className="text-xl font-bold text-[#182022]">{section.heading}</h2>
-                {section.paragraphs.map((p, pIdx) => (
-                  <p key={pIdx} className="text-sm sm:text-base text-[#3D4648] leading-relaxed">
-                    {p}
-                  </p>
-                ))}
-              </section>
-            ))}
+        <article className="bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden">
+          <div className="relative aspect-[16/9] w-full bg-[#FAF9F6] border-b border-[#E5E3DC]">
+            <Image
+              src={post.image}
+              alt={post.imageAlt}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 896px"
+              className="object-cover"
+            />
           </div>
 
-          <footer className="pt-6 border-t border-[#E5E3DC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#5C6668] hover:text-[#182022]"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to all guides</span>
-            </Link>
-            <Link
-              href={`/services/${post.relatedServiceSlug}`}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#0F3D3E] hover:underline"
-            >
-              <span>Explore {post.relatedServiceName}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </footer>
+          <div className="p-6 sm:p-10 space-y-8">
+            <header className="space-y-3 border-b border-[#E5E3DC] pb-6">
+              <div className="flex items-center gap-4 text-xs font-semibold text-[#5C6668]">
+                <span className="text-[#0F3D3E] font-bold">{post.categoryLabel}</span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>{post.readingTime}</span>
+                </span>
+                <span>Published: {post.publishedAt}</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#182022] leading-snug">
+                {post.title}
+              </h1>
+              <p className="text-base text-[#3D4648] leading-relaxed">{post.introduction}</p>
+            </header>
+
+            <div className="space-y-7">
+              {post.sections.map((section, idx) => (
+                <section key={idx} className="space-y-2.5">
+                  <h2 className="text-xl font-bold text-[#182022]">{section.heading}</h2>
+                  {section.paragraphs.map((p, pIdx) => (
+                    <p key={pIdx} className="text-sm sm:text-base text-[#3D4648] leading-relaxed">
+                      {p}
+                    </p>
+                  ))}
+                </section>
+              ))}
+            </div>
+
+            <footer className="pt-6 border-t border-[#E5E3DC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#5C6668] hover:text-[#182022]"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back to all guides</span>
+              </Link>
+              <Link
+                href={`/services/${post.relatedServiceSlug}`}
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#0F3D3E] hover:underline"
+              >
+                <span>Explore {post.relatedServiceName}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </footer>
+          </div>
         </article>
 
         <ContactForm defaultService={post.relatedServiceSlug} />

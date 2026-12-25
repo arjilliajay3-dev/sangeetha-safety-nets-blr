@@ -4,6 +4,8 @@ export interface BlogArticle {
   publishedAt: string;
   readingTime: string;
   categoryLabel: string;
+  image: string;
+  imageAlt: string;
   summary: string;
   introduction: string;
   sections: {
@@ -21,6 +23,8 @@ export const blogData: Record<string, BlogArticle> = {
     publishedAt: "2026-12-20",
     readingTime: "6 min read",
     categoryLabel: "Materials & Grades",
+    image: "/images/sangeetha/sangeetha-invisible-grill-cable-spools-warehouse.webp",
+    imageAlt: "Stacked stainless steel invisible grill cable spools at Sangeetha Safety Nets workshop",
     summary:
       "A clear breakdown of popular safety net materials (UV-stabilized HDPE vs Nylon), twine thickness, mesh apertures, and stainless steel invisible grill cable grades (SS316 vs SS304 vs SS201).",
     introduction:
@@ -67,6 +71,8 @@ export const blogData: Record<string, BlogArticle> = {
     publishedAt: "2026-11-15",
     readingTime: "4 min read",
     categoryLabel: "Buyer Guide",
+    image: "/images/sangeetha/sangeetha-balcony-safety-nets-marathahalli-bengaluru.webp",
+    imageAlt: "High-rise Bengaluru apartment balcony fitted with translucent balcony safety net",
     summary:
       "A practical checklist for Bengaluru apartment residents comparing HDPE mesh thickness, opening sizes, anchor hardware grades, and society permission.",
     introduction:
@@ -103,6 +109,8 @@ export const blogData: Record<string, BlogArticle> = {
     publishedAt: "2026-11-20",
     readingTime: "5 min read",
     categoryLabel: "Comparison",
+    image: "/images/sangeetha/sangeetha-balcony-invisible-grills-skyline-bengaluru.webp",
+    imageAlt: "Vertical stainless steel invisible grills installed on high-rise Bengaluru balcony",
     summary:
       "An objective comparison of HDPE safety netting and nylon-coated stainless steel invisible grills covering appearance, pets, pigeon control, and maintenance.",
     introduction:
@@ -139,6 +147,8 @@ export const blogData: Record<string, BlogArticle> = {
     publishedAt: "2026-11-24",
     readingTime: "4 min read",
     categoryLabel: "Preparation Checklist",
+    image: "/images/sangeetha/sangeetha-ceiling-cloth-hangers-installation-bengaluru.webp",
+    imageAlt: "Technician installing overhead ceiling cloth hanger and balcony invisible grill in Bengaluru",
     summary:
       "Simple steps to take before measurement or installation—including surface checks for HDPE nets, invisible grill tracks, and SS304 ceiling cloth hangers.",
     introduction:

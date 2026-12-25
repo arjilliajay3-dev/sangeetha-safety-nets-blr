@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Home, ArrowRight } from "lucide-react";
 import { servicesList } from "@/utils/servicesData";
 import { generateBreadcrumbSchema } from "@/utils/schema";
@@ -50,22 +51,35 @@ export default function ServicesPage() {
           {servicesList.map((service) => (
             <article
               key={service.slug}
-              className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-7 flex flex-col justify-between hover:border-[#0F3D3E] transition-colors"
+              className="bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden flex flex-col justify-between hover:border-[#0F3D3E] transition-colors group"
             >
               <div>
-                <span className="inline-block text-xs font-bold text-[#A9442B] bg-[#FBF4F1] px-2.5 py-1 rounded-md mb-3">
-                  {service.shortTag}
-                </span>
-                <h2 className="text-xl font-bold text-[#182022] mb-2">{service.name}</h2>
-                <p className="text-sm text-[#3D4648] leading-relaxed mb-5">{service.summary}</p>
+                <div className="relative aspect-[4/3] w-full bg-[#FAF9F6] border-b border-[#E5E3DC] overflow-hidden">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-103"
+                  />
+                </div>
+                <div className="p-6 pb-3">
+                  <span className="inline-block text-xs font-bold text-[#A9442B] bg-[#FBF4F1] px-2.5 py-1 rounded-md mb-2.5">
+                    {service.shortTag}
+                  </span>
+                  <h2 className="text-xl font-bold text-[#182022] mb-2">{service.name}</h2>
+                  <p className="text-sm text-[#3D4648] leading-relaxed">{service.summary}</p>
+                </div>
               </div>
-              <Link
-                href={`/services/${service.slug}`}
-                className="inline-flex items-center justify-between text-sm font-bold text-[#0F3D3E] hover:underline pt-4 border-t border-[#E5E3DC]"
-              >
-                <span>View material details &amp; limitations</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="px-6 pb-6 pt-3">
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="inline-flex items-center justify-between text-sm font-bold text-[#0F3D3E] hover:underline pt-3 border-t border-[#E5E3DC] w-full"
+                >
+                  <span>View material details &amp; limitations</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </article>
           ))}
         </div>

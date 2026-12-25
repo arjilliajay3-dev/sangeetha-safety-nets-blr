@@ -40,14 +40,23 @@ export const metadata: Metadata = {
       "Safety nets, invisible grills, and ceiling cloth hangers in Bengaluru by Sangeetha Enterprises (Marathahalli). Free site measurement and written quote.",
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
+    images: [
+      {
+        url: "/images/sangeetha/sangeetha-balcony-safety-nets-marathahalli-bengaluru.webp",
+        width: 1200,
+        height: 630,
+        alt: "Balcony safety net installation by Sangeetha Safety Nets in Bengaluru",
+      },
+    ],
     locale: "en_IN",
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Balcony Safety Nets & Invisible Grills | Sangeetha Safety Nets",
     description:
       "Safety nets, invisible grills, and ceiling cloth hangers in Bengaluru. Free site measurement and written quote: +91 99720 55520.",
+    images: ["/images/sangeetha/sangeetha-balcony-safety-nets-marathahalli-bengaluru.webp"],
   },
 };
 

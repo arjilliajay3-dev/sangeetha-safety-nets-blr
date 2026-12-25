@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Home, Phone, MessageSquare, CheckCircle2, AlertCircle, Wrench, ArrowRight } from "lucide-react";
 import { servicesData, servicesList } from "@/utils/servicesData";
@@ -30,6 +31,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: serviceDetail.metaTitle,
       description: serviceDetail.metaDescription,
       url: `https://sangeethasafetynets.in/services/${service}`,
+      images: [
+        {
+          url: serviceDetail.image,
+          width: 1200,
+          height: 630,
+          alt: serviceDetail.imageAlt,
+        },
+      ],
       type: "website",
     },
   };
@@ -78,7 +87,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(serviceDetail.faqs)) }}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <nav className="flex items-center gap-2 text-xs font-semibold text-[#5C6668]" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-[#0F3D3E] inline-flex items-center gap-1">
             <Home className="w-3.5 h-3.5" />
@@ -92,54 +101,88 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <span className="text-[#182022] font-bold">{serviceDetail.name}</span>
         </nav>
 
-        {/* Service Hero */}
-        <header className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-10 space-y-5">
-          <span className="inline-block text-xs font-bold text-[#A9442B] bg-[#FBF4F1] px-3 py-1 rounded-md">
-            {serviceDetail.shortTag}
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#182022] tracking-tight">
-            {serviceDetail.headline}
-          </h1>
-          <p className="text-base text-[#3D4648] leading-relaxed max-w-3xl">
-            {serviceDetail.summary}
-          </p>
-          <p className="text-xs text-[#5C6668]">
-            Free site visit and opening measurement by {siteConfig.legalEntity} (Marathahalli, Bengaluru) &bull; {siteConfig.workingHours} &bull; {siteConfig.warrantyYears}.
-          </p>
+        {/* Service Hero with Real Photo */}
+        <header className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <span className="inline-block text-xs font-bold text-[#A9442B] bg-[#FBF4F1] px-3 py-1 rounded-md">
+              {serviceDetail.shortTag}
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#182022] tracking-tight">
+              {serviceDetail.headline}
+            </h1>
+            <p className="text-base text-[#3D4648] leading-relaxed">
+              {serviceDetail.summary}
+            </p>
+            <p className="text-xs text-[#5C6668]">
+              Free site visit and opening measurement by {siteConfig.legalEntity} (Marathahalli, Bengaluru) &bull; {siteConfig.workingHours} &bull; {siteConfig.warrantyYears}.
+            </p>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href={siteConfig.phoneTel}
-              className="inline-flex items-center justify-center gap-2 bg-[#0F3D3E] hover:bg-[#092A2B] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors min-h-[48px]"
-            >
-              <Phone className="w-4 h-4" />
-              <span>Call {siteConfig.phoneDisplay}</span>
-            </a>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors min-h-[48px]"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>WhatsApp for Free Visit</span>
-            </a>
-            <Link
-              href="/how-we-work"
-              className="inline-flex items-center justify-center gap-2 border border-[#E5E3DC] bg-[#FAF9F6] hover:bg-slate-100 text-[#182022] font-bold text-sm px-5 py-3.5 rounded-xl transition-colors min-h-[48px]"
-            >
-              <span>How Our Process Works</span>
-            </Link>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={siteConfig.phoneTel}
+                className="inline-flex items-center justify-center gap-2 bg-[#0F3D3E] hover:bg-[#092A2B] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors min-h-[48px]"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call {siteConfig.phoneDisplay}</span>
+              </a>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors min-h-[48px]"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>WhatsApp for Free Visit</span>
+              </a>
+              <Link
+                href="/how-we-work"
+                className="inline-flex items-center justify-center gap-2 border border-[#E5E3DC] bg-[#FAF9F6] hover:bg-slate-100 text-[#182022] font-bold text-sm px-5 py-3.5 rounded-xl transition-colors min-h-[48px]"
+              >
+                <span>How Our Process Works</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#E5E3DC] bg-[#FAF9F6]">
+              <Image
+                src={serviceDetail.image}
+                alt={serviceDetail.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </header>
 
-        {/* Installation Layout Diagram & Material Sample Note */}
-        <section className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-3">
-          <h2 className="text-lg font-bold text-[#182022]">Installation Layout &amp; On-Site Samples</h2>
-          <ServiceSchematic serviceSlug={serviceDetail.slug} title={serviceDetail.name} />
-          <p className="text-xs text-[#3D4648]">
-            {serviceDetail.sampleNote}
-          </p>
+        {/* Real Site Photos Strip */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-bold text-[#182022]">Installation Photos</h2>
+            <Link href="/gallery" className="text-xs font-bold text-[#0F3D3E] hover:underline">
+              Open full gallery →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {serviceDetail.galleryImages.map((img, idx) => (
+              <figure key={idx} className="bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-[#FAF9F6]">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="p-3.5 text-xs text-[#3D4648] font-medium">
+                  {img.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         {/* 1. What It Is & 2. Materials Used */}
@@ -196,6 +239,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </ol>
           </section>
         </div>
+
+        {/* Installation Layout Diagram & On-Site Sample Note */}
+        <section className="bg-white rounded-2xl border border-[#E5E3DC] p-6 sm:p-8 space-y-3">
+          <h2 className="text-lg font-bold text-[#182022]">Structural Fitting Layout &amp; On-Site Samples</h2>
+          <ServiceSchematic serviceSlug={serviceDetail.slug} title={serviceDetail.name} />
+          <p className="text-xs text-[#3D4648]">{serviceDetail.sampleNote}</p>
+        </section>
 
         {/* 5. What It Does NOT Do & 6. Maintenance Notes */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

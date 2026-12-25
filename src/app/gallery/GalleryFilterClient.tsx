@@ -1,98 +1,56 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import ServiceSchematic from "@/components/ui/ServiceSchematic";
-
-interface GalleryItem {
-  id: string;
-  serviceSlug: string;
-  category: "safety-nets" | "invisible-grills" | "cloth-hangers";
-  categoryLabel: string;
-  title: string;
-  description: string;
-}
-
-const galleryItems: GalleryItem[] = [
-  {
-    id: "balcony-nets",
-    serviceSlug: "balcony-safety-nets",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    title: "Balcony Safety Nets",
-    description:
-      "Full ceiling-to-parapet UV-stabilized HDPE mesh enclosed along concrete anchor hooks to bridge open balcony spaces.",
-  },
-  {
-    id: "child-nets",
-    serviceSlug: "children-safety-nets",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    title: "Child Safety Nets",
-    description:
-      "Thicker-gauge twisted HDPE cord with close anchor spacing fixed across balcony railings and open window voids.",
-  },
-  {
-    id: "pet-nets",
-    serviceSlug: "pet-safety-nets",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    title: "Pet Safety Nets",
-    description:
-      "Floor-to-ceiling enclosed mesh sealed behind bottom railings to keep cats and small dogs safely inside balcony boundaries.",
-  },
-  {
-    id: "pigeon-nets",
-    serviceSlug: "pigeon-safety-nets",
-    category: "safety-nets",
-    categoryLabel: "Safety Nets",
-    title: "Pigeon Nets",
-    description:
-      "Fine-aperture UV-stabilized bird exclusion mesh fitted across balconies, utility passages, and AC outdoor unit niches.",
-  },
-  {
-    id: "invisible-grills",
-    serviceSlug: "balcony-invisible-grills",
-    category: "invisible-grills",
-    categoryLabel: "Invisible Grills",
-    title: "Invisible Grills (Balcony, Window & Staircase)",
-    description:
-      "Nylon-coated 7x7 stainless steel cables (SS316 / SS304) tensioned inside extruded aluminium mounting channels at 2-inch or 3-inch spacing.",
-  },
-  {
-    id: "cloth-hangers",
-    serviceSlug: "ceiling-cloth-hangers",
-    category: "cloth-hangers",
-    categoryLabel: "Ceiling Cloth Hangers",
-    title: "Ceiling Cloth Drying Hangers",
-    description:
-      "Independent pulley-operated SS304 stainless steel overhead rods mounted to concrete ceiling slabs with a wall rope cleat.",
-  },
-];
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import { MapPin, Maximize2, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { sangeethaPhotos } from "@/data/photos";
 
 const filters = [
-  { value: "all", label: "All Categories" },
+  { value: "all", label: `All Photos (${sangeethaPhotos.length})` },
   { value: "safety-nets", label: "Safety Nets" },
   { value: "invisible-grills", label: "Invisible Grills" },
   { value: "cloth-hangers", label: "Ceiling Cloth Hangers" },
+  { value: "materials", label: "Materials & Workshop" },
 ];
 
 export default function GalleryFilterClient() {
   const [activeFilter, setActiveFilter] = useState("all");
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const visibleItems = galleryItems.filter(
+  const visiblePhotos = sangeethaPhotos.filter(
     (item) => activeFilter === "all" || item.category === activeFilter
   );
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (selectedIndex === null) return;
+      if (e.key === "Escape") {
+        setSelectedIndex(null);
+      } else if (e.key === "ArrowRight") {
+        setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % visiblePhotos.length));
+      } else if (e.key === "ArrowLeft") {
+        setSelectedIndex((prev) =>
+          prev === null ? null : (prev - 1 + visiblePhotos.length) % visiblePhotos.length
+        );
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedIndex, visiblePhotos.length]);
+
+  const activePhoto = selectedIndex !== null ? visiblePhotos[selectedIndex] : null;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex flex-wrap gap-2">
         {filters.map((filter) => (
           <button
             key={filter.value}
             type="button"
-            onClick={() => setActiveFilter(filter.value)}
+            onClick={() => {
+              setActiveFilter(filter.value);
+              setSelectedIndex(null);
+            }}
             className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-colors min-h-[44px] ${
               activeFilter === filter.value
                 ? "bg-[#0F3D3E] text-white"
@@ -104,30 +62,112 @@ export default function GalleryFilterClient() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {visibleItems.map((item) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {visiblePhotos.map((photo, index) => (
           <article
-            key={item.id}
-            className="bg-white rounded-2xl border border-[#E5E3DC] p-5 flex flex-col justify-between space-y-4"
+            key={photo.id}
+            className="bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden flex flex-col justify-between group hover:border-[#0F3D3E] transition-colors"
           >
-            <ServiceSchematic serviceSlug={item.serviceSlug} title={item.title} />
-
-            <div className="space-y-2">
-              <span className="text-xs font-bold text-[#0F3D3E]">{item.categoryLabel}</span>
-              <h2 className="text-lg font-bold text-[#182022]">{item.title}</h2>
-              <p className="text-xs text-[#3D4648] leading-relaxed">{item.description}</p>
-            </div>
-
-            <Link
-              href={`/services/${item.serviceSlug}`}
-              className="inline-flex items-center justify-between text-xs font-bold text-[#0F3D3E] hover:underline pt-3 border-t border-[#E5E3DC]"
+            <button
+              type="button"
+              onClick={() => setSelectedIndex(index)}
+              className="relative aspect-[4/3] w-full bg-[#FAF9F6] overflow-hidden cursor-pointer block text-left"
+              aria-label={`View larger photo of ${photo.title}`}
             >
-              <span>View specifications</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-103"
+              />
+              <span className="absolute right-3 bottom-3 bg-white/90 text-[#182022] p-2 rounded-lg shadow-sm opacity-90 group-hover:opacity-100">
+                <Maximize2 className="w-4 h-4" />
+              </span>
+            </button>
+
+            <div className="p-4 space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold text-[#0F3D3E]">{photo.categoryLabel}</span>
+                <span className="inline-flex items-center gap-1 text-[#5C6668]">
+                  <MapPin className="w-3 h-3" />
+                  <span>{photo.locationLabel}</span>
+                </span>
+              </div>
+              <h2 className="text-base font-bold text-[#182022]">{photo.title}</h2>
+            </div>
           </article>
         ))}
       </div>
+
+      {/* Lightbox Modal */}
+      {activePhoto && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.title}
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+          onClick={() => setSelectedIndex(null)}
+        >
+          <div
+            className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-3 border-b border-[#E5E3DC]">
+              <div>
+                <p className="text-sm font-bold text-[#182022]">{activePhoto.title}</p>
+                <p className="text-xs text-[#5C6668]">{activePhoto.locationLabel}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedIndex(null)}
+                aria-label="Close full view"
+                className="p-2 rounded-lg hover:bg-slate-100 text-[#182022] cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="relative h-[65vh] w-full bg-[#182022]">
+              <Image
+                src={activePhoto.src}
+                alt={activePhoto.alt}
+                fill
+                sizes="100vw"
+                className="object-contain"
+              />
+              {visiblePhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedIndex((prev) =>
+                        prev === null ? 0 : (prev - 1 + visiblePhotos.length) % visiblePhotos.length
+                      )
+                    }
+                    aria-label="Previous photo"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/90 text-[#182022] hover:bg-white shadow-md cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedIndex((prev) =>
+                        prev === null ? 0 : (prev + 1) % visiblePhotos.length
+                      )
+                    }
+                    aria-label="Next photo"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/90 text-[#182022] hover:bg-white shadow-md cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

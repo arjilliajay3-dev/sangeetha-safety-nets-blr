@@ -11,6 +11,9 @@ export interface ServiceDetail {
   metaDescription: string;
   headline: string;
   summary: string;
+  image: string;
+  imageAlt: string;
+  galleryImages: { src: string; alt: string; caption: string }[];
   whatItIs: string;
   materialsUsed: string[];
   whoItSuits: string[];
@@ -32,6 +35,25 @@ export const servicesData: Record<string, ServiceDetail> = {
     headline: "Balcony Safety Nets Fitted for Bengaluru Apartments",
     summary:
       "Mesh enclosures measured to your balcony opening and fixed along the perimeter to close open gaps above or around railings.",
+    image: "/images/sangeetha/sangeetha-balcony-safety-nets-marathahalli-bengaluru.webp",
+    imageAlt: "Translucent balcony safety net installed across a multi-storey apartment balcony in Bengaluru",
+    galleryImages: [
+      {
+        src: "/images/sangeetha/sangeetha-balcony-safety-nets-marathahalli-bengaluru.webp",
+        alt: "Translucent balcony safety net installed across a high-rise Bengaluru apartment",
+        caption: "Full-height translucent balcony netting overlooking apartment blocks",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-balcony-safety-net-railing-bengaluru.webp",
+        alt: "Square HDPE safety netting anchored securely down behind black railing",
+        caption: "Perimeter mesh fitted cleanly behind black metal balcony railing",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-balcony-mesh-closeup-bengaluru.webp",
+        alt: "Close-up of knotted white safety net anchored cleanly along concrete edge",
+        caption: "Close-up view of uniform knotted squares and tension hooks",
+      },
+    ],
     whatItIs:
       "Balcony safety nets are tensioned synthetic mesh screens installed from your balcony ceiling slab down to the parapet wall or floor skirting. They create a physical barrier across open apartment balconies so light and airflow pass through while helping prevent items, birds, or household members from falling through open spaces.",
     materialsUsed: [
@@ -61,7 +83,8 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Visually inspect corner ropes and hooks every few months to make sure knots remain snug.",
       "Keep sharp tools, lit incense sticks, candles, and hot grills well away from synthetic mesh strands.",
     ],
-    sampleNote: "Our technician brings physical UV-stabilized HDPE twine samples (1.0mm to 2.5mm gauges) and SS304 stainless steel anchor hooks during your free Marathahalli / Bengaluru site visit.",
+    sampleNote:
+      "Our technician brings physical UV-stabilized HDPE twine samples (1.0mm to 2.5mm gauges) and SS304 stainless steel anchor hooks during your free Marathahalli / Bengaluru site visit.",
     faqs: [
       {
         question: "How do I get a written quote for balcony safety nets?",
@@ -96,6 +119,25 @@ export const servicesData: Record<string, ServiceDetail> = {
     headline: "Child Safety Nets for Apartment Balconies & Open Windows",
     summary:
       "Thicker-twine perimeter netting and closely spaced anchor points designed to enclose open balcony railings, stair gaps, and low window sills.",
+    image: "/images/sangeetha/sangeetha-child-safety-nets-bengaluru.webp",
+    imageAlt: "Toddler safely behind tightly laced white child safety net on residential balcony in Bengaluru",
+    galleryImages: [
+      {
+        src: "/images/sangeetha/sangeetha-child-safety-nets-bengaluru.webp",
+        alt: "Toddler behind child safety net enclosing apartment balcony opening",
+        caption: "Tightly tied perimeter mesh protecting open balcony railing",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-balcony-safety-net-railing-bengaluru.webp",
+        alt: "High balcony mesh secured cleanly to ceiling and parapet",
+        caption: "Ceiling-to-parapet protection for multi-storey apartments",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-balcony-mesh-closeup-bengaluru.webp",
+        alt: "Close-up of uniform knotted balcony net mesh",
+        caption: "Consistent knotted squares with minimal edge spacing",
+      },
+    ],
     whatItIs:
       "Child safety nets enclose vertical openings along balconies, staircase landings, and openable windows where gaps between bars or low parapet walls pose a fall risk for children. The installation bridges open spaces from ceiling to parapet or sill.",
     materialsUsed: [
@@ -124,7 +166,8 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Avoid placing chairs, planters, or step-stools right next to the railing.",
       "Call us on +91 99720 55520 if any anchor hook loosens so it can be re-secured promptly.",
     ],
-    sampleNote: "We bring heavy-gauge UV-stabilized HDPE cord samples and anchor hook hardware so you can verify mesh density before approving the written quote.",
+    sampleNote:
+      "We bring heavy-gauge UV-stabilized HDPE cord samples and anchor hook hardware so you can verify mesh density before approving the written quote.",
     faqs: [
       {
         question: "What makes child safety nets different from basic pigeon nets?",
@@ -154,6 +197,25 @@ export const servicesData: Record<string, ServiceDetail> = {
     headline: "Pet Safety Nets for Apartment Cats & Dogs",
     summary:
       "Full floor-to-ceiling balcony and window mesh enclosures fitted to help stop cats and dogs from slipping through railings or jumping after birds.",
+    image: "/images/sangeetha/sangeetha-pet-safety-nets-cats-bengaluru.webp",
+    imageAlt: "Two tabby cats sitting safely inside a netted apartment window ledge in Bengaluru",
+    galleryImages: [
+      {
+        src: "/images/sangeetha/sangeetha-pet-safety-nets-cats-bengaluru.webp",
+        alt: "Two cats sitting indoors behind taut white pet safety net mesh",
+        caption: "Tightly fitted pet mesh securing window and balcony ledges for cats",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-pet-invisible-grills-balcony-bengaluru.webp",
+        alt: "Stainless steel vertical invisible grill cables fitted on apartment balcony",
+        caption: "Stainless steel invisible grill option for heavy-chewing pets",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-balcony-mesh-closeup-bengaluru.webp",
+        alt: "Close-up of square knotted netting anchored at perimeter",
+        caption: "Flush wall edge lacing to avoid gaps at lower railings",
+      },
+    ],
     whatItIs:
       "Pet safety nets close off open apartment balconies, utility spaces, and windows with taut mesh so cats and dogs can use outdoor balconies without falling from upper floors. Unlike partial rail covers, pet netting seals the space up to the ceiling slab and down to the base.",
     materialsUsed: [
@@ -182,7 +244,8 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Keep pet beds and scratching posts positioned away from the outer netting wall.",
       "Wipe or rinse dust buildup with plain water; avoid harsh bleach that weakens fibers.",
     ],
-    sampleNote: "Compare polymer pet-grade HDPE mesh samples alongside stainless steel invisible grill wire during your doorstep visit.",
+    sampleNote:
+      "Compare polymer pet-grade HDPE mesh samples alongside stainless steel invisible grill wire during your doorstep visit.",
     faqs: [
       {
         question: "Can a cat climb up a balcony pet net?",
@@ -212,6 +275,25 @@ export const servicesData: Record<string, ServiceDetail> = {
     headline: "Pigeon Nets for Balconies, Utility Areas & AC Ledges",
     summary:
       "Physical mesh barriers fitted across open balconies and utility alcoves to block pigeons from landing, roosting, or nesting without harming birds.",
+    image: "/images/sangeetha/sangeetha-pigeon-safety-nets-bengaluru.webp",
+    imageAlt: "Green UV-stabilized pigeon net enclosing apartment balcony while birds fly safely outside",
+    galleryImages: [
+      {
+        src: "/images/sangeetha/sangeetha-pigeon-safety-nets-bengaluru.webp",
+        alt: "Green anti-bird pigeon net installed on Bengaluru apartment balcony",
+        caption: "Non-lethal perimeter pigeon netting allowing daylight and breeze",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-balcony-safety-nets-marathahalli-bengaluru.webp",
+        alt: "Translucent fine-mesh netting fitted across residential high-rise balcony",
+        caption: "Discrete translucent mesh option for apartment fronts",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-balcony-safety-net-railing-bengaluru.webp",
+        alt: "Tightly laced white bird exclusion mesh on balcony",
+        caption: "Clean perimeter anchor points around balcony borders",
+      },
+    ],
     whatItIs:
       "Pigeon nets are lightweight, open-grid mesh barriers installed across balcony openings, utility ducts, and air-conditioning outdoor unit alcoves. They act purely as a physical exclusion wall so pigeons cannot fly into your balcony space to perch or build nests.",
     materialsUsed: [
@@ -240,7 +322,8 @@ export const servicesData: Record<string, ServiceDetail> = {
       "If AC servicing is needed later, request removable corner tying or service access planning rather than cutting the net arbitrarily.",
       "Rinse dried leaves or dust off the mesh with water as needed.",
     ],
-    sampleNote: "Inspect lightweight UV-stabilized anti-bird netting apertures and discreet perimeter clips during your free site visit.",
+    sampleNote:
+      "Inspect lightweight UV-stabilized anti-bird netting apertures and discreet perimeter clips during your free site visit.",
     faqs: [
       {
         question: "Do pigeon safety nets trap or hurt birds?",
@@ -270,6 +353,30 @@ export const servicesData: Record<string, ServiceDetail> = {
     headline: "Invisible Grills for Balconies, Windows & Staircases",
     summary:
       "Tensioned stainless steel wire cables mounted in aluminium tracks across balconies, windows, and open staircases to provide fall protection while preserving views.",
+    image: "/images/sangeetha/sangeetha-balcony-invisible-grills-skyline-bengaluru.webp",
+    imageAlt: "Vertical stainless steel wire invisible grills installed on high-rise Bengaluru balcony overlooking city skyline",
+    galleryImages: [
+      {
+        src: "/images/sangeetha/sangeetha-balcony-invisible-grills-skyline-bengaluru.webp",
+        alt: "Vertical stainless steel invisible grills on high-rise balcony",
+        caption: "Vertical invisible grill setup preserving open skyline views",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-balcony-invisible-grills-daylight-bengaluru.webp",
+        alt: "Sunlit apartment balcony fitted with vertical invisible grills",
+        caption: "Daylight balcony installation with ceiling and parapet anchoring",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-window-invisible-grills-horizontal-bengaluru.webp",
+        alt: "Horizontal nylon-coated invisible grill wires overlooking green trees",
+        caption: "Horizontal cable orientation on balcony / wide window opening",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-balcony-invisible-grills-exterior-bengaluru.webp",
+        alt: "Exterior architectural view of balcony invisible grills",
+        caption: "Minimal facade impact viewed from outside the building",
+      },
+    ],
     whatItIs:
       "Invisible grills consist of slim stainless steel cables encased in clear protective nylon, stretched vertically or horizontally between extruded aluminium tracks anchored to your concrete wall, ceiling, or window frame. They protect balconies, windows, and duplex staircases without heavy iron bars.",
     materialsUsed: [
@@ -298,7 +405,8 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Check track cover caps periodically and contact us if any individual cable noticeably loses tension.",
       "Do not hang heavy flower pots, laundry racks, or swings directly from the steel cables.",
     ],
-    sampleNote: "Compare nylon-coated SS316 marine-grade and SS304 7x7 stainless steel cables, aluminium tracks, and 2-inch vs 3-inch spacing samples on site.",
+    sampleNote:
+      "Compare nylon-coated SS316 marine-grade and SS304 7x7 stainless steel cables, aluminium tracks, and 2-inch vs 3-inch spacing samples on site.",
     faqs: [
       {
         question: "Do you install invisible grills for windows and staircases as well as balconies?",
@@ -328,6 +436,30 @@ export const servicesData: Record<string, ServiceDetail> = {
     headline: "Ceiling Cloth Drying Hangers for Compact Balconies",
     summary:
       "Overhead stainless steel rods raised and lowered individually with ropes and pulleys so you can dry laundry near the ceiling and keep the balcony floor clear.",
+    image: "/images/sangeetha/sangeetha-ceiling-cloth-hangers-six-rods-bengaluru.webp",
+    imageAlt: "Six-rod stainless steel ceiling cloth drying hanger installed overhead in a Bengaluru balcony",
+    galleryImages: [
+      {
+        src: "/images/sangeetha/sangeetha-ceiling-cloth-hangers-six-rods-bengaluru.webp",
+        alt: "Six-pipe ceiling pulley clothes drying rack fitted cleanly alongside netted balcony",
+        caption: "Six-rod overhead ceiling drying system freeing balcony floor area",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-ceiling-cloth-hangers-installation-bengaluru.webp",
+        alt: "Technician completing overhead cloth hanger and balcony grill fitting in Bengaluru",
+        caption: "On-site installation alongside invisible grill work",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-pulley-cloth-hanger-clear-balcony-bengaluru.webp",
+        alt: "Lowered stainless steel drying pipes suspended from ceiling pulleys",
+        caption: "Individual lowering rods anchored to wall cleat ropes",
+      },
+      {
+        src: "/images/sangeetha/sangeetha-ceiling-cloth-hangers-dual-unit-bengaluru.webp",
+        alt: "Dual parallel ceiling-mounted cloth drying units installed side-by-side",
+        caption: "Dual-set layout for wider utility balconies",
+      },
+    ],
     whatItIs:
       "Ceiling cloth drying hangers use parallel stainless steel rods suspended by braided nylon cords and ceiling-mounted pulleys. Each rod lowers comfortably to chest height for hanging wet clothes and pulls neatly back up close to the balcony ceiling using wall-cleat locks.",
     materialsUsed: [
@@ -356,7 +488,8 @@ export const servicesData: Record<string, ServiceDetail> = {
       "Wipe stainless rods occasionally with a dry cloth during monsoon months to remove urban grime.",
       "Lower and raise rods steadily using both hands on the pulley cord rather than jerking sideways.",
     ],
-    sampleNote: "Inspect SS304 stainless steel drying pipes, pulley brackets, and braided cord samples during your free ceiling check.",
+    sampleNote:
+      "Inspect SS304 stainless steel drying pipes, pulley brackets, and braided cord samples during your free ceiling check.",
     faqs: [
       {
         question: "Can ceiling cloth hangers be installed if my balcony has a false ceiling?",
